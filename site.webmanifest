@@ -4,8 +4,8 @@
   "description": "Веб-сервисы, Telegram-системы и кодовые видеоконвейеры под ключ.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0D0F14",
-  "theme_color": "#0D0F14",
+  "background_color": "#080809",
+  "theme_color": "#080809",
   "icons": [
     {
       "src": "/favicon.svg",
