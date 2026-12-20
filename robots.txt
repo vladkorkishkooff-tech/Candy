@@ -1,12 +1,4 @@
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Yandex
-Allow: /
-
 User-agent: *
 Allow: /
+
 Sitemap: https://vlad-korkishko-engineer-one.vercel.app/sitemap.xml

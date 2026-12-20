@@ -2,1130 +2,618 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>The Art of Automotive Preservation // Atelier Couture</title>
-  <meta name="description" content="Частное ателье кузовной консервации и прецизионной защиты суперкаров. Нанокерамика, антигравийная броня, атермальная защита.">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Влад Коркишко — инженер автоматизации и AI-продюсер</title>
+  <meta name="description" content="Влад Коркишко — инженер автоматизации и AI-продюсер. Собираю веб-сервисы, Telegram-системы и кодовые видеоконвейеры под ключ.">
+  <meta name="author" content="Влад Коркишко">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0D0F14">
 
-  <!-- Bespoke Luxury Typography Matching Mockup -->
+  <link rel="canonical" href="https://vlad-korkishko-engineer-one.vercel.app/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Влад Коркишко">
+  <meta property="og:title" content="Влад Коркишко — инженер автоматизации и AI-продюсер">
+  <meta property="og:description" content="Веб-сервисы, Telegram-системы и кодовые видеоконвейеры под ключ. 2,1 млн+ органических просмотров, 2 игры на Godot 4, B2B-инструменты.">
+  <meta property="og:url" content="https://vlad-korkishko-engineer-one.vercel.app/">
+  <meta property="og:image" content="https://vlad-korkishko-engineer-one.vercel.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Влад Коркишко — инженер автоматизации и AI-продюсер">
+  <meta name="twitter:description" content="Собираю рабочие веб-сервисы, Telegram-системы и кодовые видеоконвейеры под ключ.">
+  <meta name="twitter:image" content="https://vlad-korkishko-engineer-one.vercel.app/og-image.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/site.css?v=20261220">
 
-  <style>
-    /* ==========================================================================
-       ATELIER COUTURE // EXACT MOCKUP SPECIFICATION
-       ========================================================================== */
-    :root {
-      --bg-dark: #0a0908;
-      --bg-arch-light: #1f1b16;
-      --gold-primary: #d4b07b;
-      --gold-light: #edd5af;
-      --gold-glow: rgba(212, 176, 123, 0.45);
-      --gold-border: rgba(212, 176, 123, 0.35);
-      
-      --text-white: #f5f2eb;
-      --text-muted: #9c968c;
-      --text-dim: #5c574e;
-
-      --font-display: 'Cinzel', serif;
-      --font-italic: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Space Grotesk', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --transition-lux: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-dark);
-      color: var(--text-white);
-      font-family: var(--font-sans);
-      user-select: none;
-    }
-
-    /* Ambient Architectural Gallery Lighting Matching Mockup */
-    .gallery-stage {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background: radial-gradient(circle at 45% 42%, #211c16 0%, #110e0c 50%, #080706 100%);
-    }
-
-    /* Background Architectural Columns Illusion */
-    .gallery-stage::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 12%;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, rgba(212, 176, 123, 0.08), transparent);
-      pointer-events: none;
-    }
-    .gallery-stage::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 18%;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, rgba(212, 176, 123, 0.08), transparent);
-      pointer-events: none;
-    }
-
-    /* ==========================================================================
-       TOP NAVIGATION BAR (MATCHING MOCKUP)
-       ========================================================================== */
-    .top-nav {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      padding: 38px 64px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Monogram Logo */
-    .brand-monogram {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .monogram-crest {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold-primary);
-      text-shadow: 0 0 20px rgba(212, 176, 123, 0.4);
-      line-height: 1;
-    }
-
-    .top-nav-right {
-      display: flex;
-      align-items: center;
-      gap: 42px;
-    }
-
-    .nav-link {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-white);
-      text-decoration: none;
-      opacity: 0.85;
-      transition: opacity var(--transition-lux), color var(--transition-lux);
-      cursor: pointer;
-    }
-
-    .nav-link:hover {
-      opacity: 1;
-      color: var(--gold-light);
-    }
-
-    .btn-bespoke-inquiry {
-      padding: 11px 26px;
-      background: transparent;
-      border: 1px solid var(--gold-border);
-      border-radius: 4px;
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-white);
-      text-decoration: none;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all var(--transition-lux);
-    }
-
-    .btn-bespoke-inquiry:hover {
-      background: var(--gold-primary);
-      color: #000;
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 28px var(--gold-glow);
-    }
-
-    /* ==========================================================================
-       HERO HEADLINE (LEFT SIDE - EXACT MOCKUP REPRODUCTION)
-       ========================================================================== */
-    .hero-title-zone {
-      position: absolute;
-      top: 140px;
-      left: 64px;
-      z-index: 20;
-      pointer-events: none;
-      max-width: 540px;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: 64px;
-      line-height: 1.12;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      color: var(--text-white);
-      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
-    }
-
-    .hero-title em {
-      font-family: var(--font-italic);
-      font-size: 74px;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--gold-primary);
-      margin: 0 4px;
-    }
-
-    .hero-subtitle {
-      margin-top: 18px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
-      max-width: 380px;
-      line-height: 1.6;
-    }
-
-    /* ==========================================================================
-       CENTER 3D WEBGL VIEWPORT (TURNTABLE ARENA)
-       ========================================================================== */
-    #webgl-stage {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 10;
-      touch-action: none;
-    }
-
-    /* ==========================================================================
-       RIGHT FLOATING FROSTED GLASS CARDS (MATCHING MOCKUP)
-       ========================================================================== */
-    .floating-cards-zone {
-      position: absolute;
-      top: 190px;
-      right: 70px;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      pointer-events: none;
-    }
-
-    .glass-card {
-      pointer-events: auto;
-      width: 250px;
-      background: rgba(30, 27, 24, 0.45);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(212, 176, 123, 0.28);
-      border-radius: 12px;
-      padding: 24px 22px;
-      cursor: pointer;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      transition: all var(--transition-lux);
-      position: relative;
-    }
-
-    /* Staggered Offset matching the mockup */
-    .glass-card:nth-child(1) {
-      transform: translateX(0);
-    }
-    .glass-card:nth-child(2) {
-      transform: translateX(36px);
-      background: rgba(36, 32, 28, 0.55);
-      border-color: rgba(212, 176, 123, 0.38);
-    }
-
-    .glass-card:hover {
-      border-color: var(--gold-primary);
-      background: rgba(44, 38, 32, 0.7);
-      box-shadow: 0 25px 60px rgba(212, 176, 123, 0.2);
-    }
-
-    .glass-card.active {
-      border-color: var(--gold-light);
-      background: rgba(50, 42, 34, 0.85);
-      box-shadow: 0 0 30px rgba(212, 176, 123, 0.35);
-    }
-
-    .card-title {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--text-white);
-      margin-bottom: 22px;
-      letter-spacing: 0.3px;
-    }
-
-    .card-footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .card-arrow {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      color: var(--gold-primary);
-      transition: transform var(--transition-lux);
-    }
-
-    .glass-card:hover .card-arrow {
-      transform: translateX(6px);
-      color: var(--gold-light);
-    }
-
-    .card-status-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--gold-primary);
-    }
-
-    /* ==========================================================================
-       BOTTOM RIGHT ARROWS NAVIGATION (MATCHING MOCKUP)
-       ========================================================================== */
-    .bottom-nav-arrows {
-      position: absolute;
-      bottom: 40px;
-      right: 64px;
-      z-index: 30;
-      display: flex;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .arrow-btn {
-      background: transparent;
-      border: none;
-      font-family: var(--font-sans);
-      font-size: 24px;
-      font-weight: 300;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: color var(--transition-lux), transform var(--transition-lux);
-      padding: 6px;
-      line-height: 1;
-    }
-
-    .arrow-btn:hover {
-      color: var(--gold-primary);
-      transform: scale(1.15);
-    }
-
-    .turntable-rotate-status {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--text-dim);
-    }
-
-    /* ==========================================================================
-       EXPANDABLE BESPOKE ESTIMATE DRAWER
-       ========================================================================== */
-    .inquiry-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 440px;
-      max-width: 95vw;
-      background: rgba(14, 13, 12, 0.96);
-      backdrop-filter: blur(40px);
-      -webkit-backdrop-filter: blur(40px);
-      border-left: 1px solid var(--gold-border);
-      z-index: 100;
-      padding: 48px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateX(105%);
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
-    }
-
-    .inquiry-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 22px;
-      margin-bottom: 26px;
-    }
-
-    .drawer-title {
-      font-family: var(--font-display);
-      font-size: 20px;
-      color: var(--gold-primary);
-      letter-spacing: 1px;
-    }
-
-    .drawer-sub {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-top: 4px;
-      letter-spacing: 1px;
-    }
-
-    /* Strict Zero SVG Close Button */
-    .drawer-close-btn {
-      width: 32px;
-      height: 32px;
-      background: transparent;
-      border: 1px solid var(--gold-border);
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 16px;
-      color: var(--gold-primary);
-      transition: all var(--transition-lux);
-    }
-
-    .drawer-close-btn:hover {
-      background: var(--gold-primary);
-      color: #000;
-    }
-
-    /* Options Checkboxes List in Drawer */
-    .drawer-options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      margin-bottom: 24px;
-      max-height: 48vh;
-      padding-right: 6px;
-    }
-
-    .drawer-option-card {
-      background: rgba(25, 23, 20, 0.6);
-      border: 1px solid var(--gold-border);
-      border-radius: 6px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: all var(--transition-lux);
-    }
-
-    .drawer-option-card:hover {
-      background: rgba(35, 31, 26, 0.9);
-      border-color: var(--gold-primary);
-    }
-
-    .drawer-option-card.selected {
-      background: rgba(212, 176, 123, 0.12);
-      border-color: var(--gold-primary);
-    }
-
-    .opt-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-white);
-    }
-
-    .opt-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .opt-price {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gold-primary);
-    }
-
-    /* Pure CSS Checkbox */
-    .css-checkbox-square {
-      width: 14px;
-      height: 14px;
-      border: 1px solid var(--gold-primary);
-      border-radius: 2px;
-      margin-right: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .drawer-option-card.selected .css-checkbox-square::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--gold-primary);
-    }
-
-    .drawer-footer {
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 22px;
-    }
-
-    .total-calc-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 18px;
-    }
-
-    .total-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-    }
-
-    .total-amount {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--gold-primary);
-    }
-
-    .btn-send-telegram {
-      width: 100%;
-      padding: 16px;
-      background: var(--gold-primary);
-      border: 1px solid var(--gold-primary);
-      border-radius: 4px;
-      color: #09090b;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: all var(--transition-lux);
-    }
-
-    .btn-send-telegram:hover {
-      background: var(--gold-light);
-      border-color: var(--gold-light);
-      box-shadow: 0 0 30px var(--gold-glow);
-    }
-
-    /* Preloader */
-    .scene-preloader {
-      position: absolute;
-      inset: 0;
-      z-index: 50;
-      background: #0a0908;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transition: opacity 0.7s ease;
-    }
-    .scene-preloader.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .preloader-brand {
-      font-family: var(--font-display);
-      font-size: 20px;
-      letter-spacing: 3px;
-      color: var(--gold-primary);
-    }
-    .preloader-track {
-      width: 160px;
-      height: 1px;
-      background: rgba(212, 176, 123, 0.2);
-      position: relative;
-      overflow: hidden;
-    }
-    .preloader-bar {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: var(--gold-primary);
-      transition: width 0.3s ease;
-    }
-
-    /* ==========================================================================
-       RESPONSIVE ADJUSTMENTS
-       ========================================================================== */
-    @media (max-width: 992px) {
-      .top-nav { padding: 24px 28px; }
-      .top-nav-right { gap: 20px; }
-      .nav-link { display: none; }
-      .hero-title-zone { top: 100px; left: 28px; right: 28px; }
-      .hero-title { font-size: 42px; }
-      .hero-title em { font-size: 48px; }
-      .floating-cards-zone {
-        top: auto;
-        bottom: 90px;
-        left: 28px;
-        right: 28px;
-        flex-direction: row;
-        gap: 12px;
-      }
-      .glass-card {
-        width: 50%;
-        transform: none !important;
-        padding: 16px;
-      }
-      .bottom-nav-arrows { bottom: 24px; right: 28px; }
-    }
-  </style>
-
-  <!-- Three.js ES Modules -->
-  <script type="importmap">
+  <script type="application/ld+json">
     {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Влад Коркишко",
+      "jobTitle": "Инженер автоматизации и AI-продюсер",
+      "url": "https://vlad-korkishko-engineer-one.vercel.app/",
+      "email": "mailto:vlad.korkishkooff@gmail.com",
+      "sameAs": [
+        "https://t.me/ThorBakiN",
+        "https://github.com/vladkorkishkooff-tech",
+        "https://profi.ru/profile/KorkishkoVI/"
+      ]
     }
   </script>
 </head>
 <body>
-
-  <!-- Full Gallery Stage -->
-  <div class="gallery-stage">
-
-    <!-- Top Navigation Matching Mockup -->
-    <header class="top-nav">
-      <a href="#" class="brand-monogram">
-        <span class="monogram-crest">RR</span>
+  <header class="header" data-header>
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Влад Коркишко — на начало страницы">
+        <span class="logo-mark" aria-hidden="true">ВК</span>
+        <span class="logo-text">
+          <span class="logo-name">Влад Коркишко</span>
+          <span class="logo-role">Автоматизация · AI · Веб</span>
+        </span>
       </a>
 
-      <nav class="top-nav-right">
-        <a href="#collection" class="nav-link" id="nav-collection">COLLECTION</a>
-        <a href="#services" class="nav-link" id="nav-services">SERVICES</a>
-        <a href="#atelier" class="nav-link" id="nav-atelier">ATELIER</a>
-        <button class="btn-bespoke-inquiry" id="btn-open-inquiry">BESPOKE INQUIRY</button>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#cases" class="nav-link">Кейсы</a></li>
+          <li><a href="#services" class="nav-link">Форматы</a></li>
+          <li><a href="#process" class="nav-link">Процесс</a></li>
+          <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+        </ul>
       </nav>
-    </header>
 
-    <!-- Hero Title Zone (Exact Mockup Match) -->
-    <div class="hero-title-zone">
-      <h1 class="hero-title">
-        The Art <em>of</em> Automotive<br>Preservation
-      </h1>
-      <p class="hero-subtitle">
-        Кузовная консервация в чистой зоне ISO 7. Невидимая сатиновая броня и нанокерамическое стекло для коллекционных спорткаров.
-      </p>
-    </div>
+      <div class="header-actions">
+        <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small header-cta" aria-label="Написать Владу Коркишко в Telegram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span>Написать</span>
+        </a>
 
-    <!-- 3D WebGL Canvas Container (Turntable Arena) -->
-    <div id="webgl-stage"></div>
-
-    <!-- Floating Frosted Glass Cards (Exact Mockup Match) -->
-    <div class="floating-cards-zone">
-      <!-- Card 1: Ceramic -->
-      <div class="glass-card active" id="card-ceramic" data-shader="ceramic">
-        <div class="card-title">
-          Bespoke Ceramic<br>Glass Infusion
-        </div>
-        <div class="card-footer-row">
-          <span class="card-arrow">→</span>
-          <span class="card-status-badge">[ 9H QUARTZ ]</span>
-        </div>
-      </div>
-
-      <!-- Card 2: Paint Protection Film -->
-      <div class="glass-card" id="card-ppf" data-shader="satin">
-        <div class="card-title">
-          Hand-Tailored<br>Paint Protection<br>Film
-        </div>
-        <div class="card-footer-row">
-          <span class="card-arrow">→</span>
-          <span class="card-status-badge">[ PPF SATIN ]</span>
-        </div>
+        <details class="nav-mobile" data-nav-mobile>
+          <summary class="menu-btn" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+          </summary>
+          <nav class="nav-mobile-panel" aria-label="Мобильное меню">
+            <a href="#cases" class="nav-link">Кейсы</a>
+            <a href="#services" class="nav-link">Форматы</a>
+            <a href="#process" class="nav-link">Процесс</a>
+            <a href="#reviews" class="nav-link">Отзывы</a>
+            <a href="#brief-quiz" class="nav-link">Мини-ТЗ</a>
+            <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить задачу в Telegram</a>
+          </nav>
+        </details>
       </div>
     </div>
+  </header>
 
-    <!-- Bottom Right Turntable Arrows (Exact Mockup Match) -->
-    <div class="bottom-nav-arrows">
-      <span class="turntable-rotate-status" id="rotate-status-label">[ ПОДИУМ: ВРАЩЕНИЕ ]</span>
-      <button class="arrow-btn" id="btn-prev-angle" title="Повернуть влево">←</button>
-      <button class="arrow-btn" id="btn-next-angle" title="Повернуть вправо">→</button>
-    </div>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              <span>Инженер автоматизации и&nbsp;AI-продюсер</span>
+            </p>
+            <h1 id="hero-title" class="hero-title">Собираю рабочие системы — от&nbsp;заявок до&nbsp;миллионов охватов</h1>
+            <p class="hero-sub">Делаю веб-сервисы, Telegram-системы и&nbsp;кодовые видеоконвейеры под&nbsp;ключ. Фиксирую срок и&nbsp;цену до&nbsp;старта — без&nbsp;посредников и&nbsp;лишних согласований.</p>
+            <div class="hero-actions">
+              <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                <span>Обсудить задачу в Telegram</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="#cases" class="btn btn-secondary btn-large">
+                <span>Смотреть 4 кейса</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              </a>
+            </div>
+            <p class="hero-note">Влад Коркишко · Работаю напрямую, оплата по&nbsp;этапам, 14&nbsp;дней поддержки</p>
+          </div>
 
-  </div>
-
-  <!-- Expandable Bespoke Inquiry Drawer (Interactive Estimate) -->
-  <aside class="inquiry-drawer" id="inquiry-drawer">
-    <div>
-      <div class="drawer-header">
-        <div>
-          <div class="drawer-title">BESPOKE INQUIRY</div>
-          <div class="drawer-sub">СПЕЦИФИКАЦИЯ ПРОЕКТА // ЧИСТАЯ ЗОНА ISO 7</div>
+          <aside class="panel hero-board" aria-label="Ключевые направления разработки">
+            <div class="board-head">
+              <span>Производственный контур</span>
+              <span class="board-status"><span class="hero-kicker-dot" aria-hidden="true"></span>Принимаю задачи</span>
+            </div>
+            <ul class="board-list">
+              <li class="board-item">
+                <span class="board-index">01</span>
+                <div>
+                  <strong>Веб-сервисы и&nbsp;B2B-инструменты</strong>
+                  <span>Калькуляторы сметы, дашборды продаж, парсеры и&nbsp;сайты для&nbsp;заявок</span>
+                </div>
+              </li>
+              <li class="board-item">
+                <span class="board-index">02</span>
+                <div>
+                  <strong>Telegram-системы и&nbsp;автоматизация</strong>
+                  <span>Боты записи, маршрутизация лидов, CRM-таблицы и&nbsp;AI-сценарии</span>
+                </div>
+              </li>
+              <li class="board-item">
+                <span class="board-index">03</span>
+                <div>
+                  <strong>Кодовый видеоконвейер</strong>
+                  <span>Программная сборка Shorts: сценарий, озвучка TTS, графика и&nbsp;рендер</span>
+                </div>
+              </li>
+            </ul>
+            <div class="board-flow" aria-label="Цикл запуска: задача, архитектура, код, продакшен">
+              <span>Задача</span><i>→</i><span>Архитектура</span><i>→</i><span>Код</span><i>→</i><span>Продакшен</span>
+            </div>
+          </aside>
         </div>
-        <button class="drawer-close-btn" id="btn-close-drawer" title="Закрыть">×</button>
+
+        <ul class="hero-metrics" aria-label="Ключевые факты и результаты">
+          <li class="metric-card">
+            <strong class="metric-val">2,1&nbsp;млн+</strong>
+            <span class="metric-label">органических просмотров на&nbsp;кодовом видеоконвейере</span>
+          </li>
+          <li class="metric-card">
+            <strong class="metric-val">2&nbsp;игры</strong>
+            <span class="metric-label">доведённые сборки на&nbsp;движке Godot&nbsp;4</span>
+          </li>
+          <li class="metric-card">
+            <strong class="metric-val">B2B-сервисы</strong>
+            <span class="metric-label">веб-инструменты и&nbsp;автоматизация под&nbsp;ключ</span>
+          </li>
+          <li class="metric-card">
+            <strong class="metric-val">от&nbsp;2&nbsp;дней</strong>
+            <span class="metric-label">запуск Telegram-систем с&nbsp;фиксированным сроком</span>
+          </li>
+        </ul>
       </div>
+    </section>
 
-      <div class="drawer-options-list" id="drawer-options-list">
-        <!-- Injected dynamically via JS -->
+    <section id="cases" class="section" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Портфолио</p>
+            <h2 id="cases-title" class="section-title">4&nbsp;ключевых кейса</h2>
+          </div>
+          <a href="https://github.com/vladkorkishkooff-tech?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>Все репозитории на GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <ul class="cases-grid">
+          <li class="panel case-card">
+            <figure class="case-media">
+              <img src="/case_video_pipeline.webp" alt="Интерфейс кодового видеоконвейера «Что если?» — 2,1 млн органических просмотров" width="1200" height="750" loading="eager" decoding="async">
+            </figure>
+            <div class="case-body">
+              <div class="case-top">
+                <span class="pill">Видеоконвейер · AI</span>
+              </div>
+              <h3 class="case-title">Кодовый видеоконвейер «Что&nbsp;если?»</h3>
+              <p class="case-desc">Автоматическая сборка вертикальных роликов из&nbsp;кода: сценарий, озвучка TTS, процедурная графика, субтитры и&nbsp;рендер. Конвейер принёс 2,1&nbsp;млн+ органических просмотров.</p>
+              <ul class="case-tags">
+                <li>Python</li>
+                <li>FFmpeg / TTS</li>
+                <li>2,1&nbsp;млн+ просмотров</li>
+              </ul>
+              <div class="case-foot">
+                <span class="case-price">Подобный запуск — от&nbsp;45&nbsp;000&nbsp;₽</span>
+                <a href="https://github.com/vladkorkishkooff-tech/chtoesli-video-kit" target="_blank" rel="noopener noreferrer" class="case-link" aria-label="Открыть репозиторий кодового видеоконвейера на GitHub">
+                  <span>Код на GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="panel case-card">
+            <figure class="case-media">
+              <img src="/case_repair_calc.webp" alt="Веб-калькулятор сметы ремонта с пошаговым расчётом стоимости" width="1200" height="750" loading="eager" decoding="async">
+            </figure>
+            <div class="case-body">
+              <div class="case-top">
+                <span class="pill">B2B веб-инструмент</span>
+              </div>
+              <h3 class="case-title">Калькулятор сметы ремонта</h3>
+              <p class="case-desc">Веб-сервис расчёта стоимости в&nbsp;4&nbsp;шага: клиент выбирает площадь, тип объекта и&nbsp;опции, сразу видит ориентир сметы и&nbsp;оставляет тёплую заявку с&nbsp;параметрами.</p>
+              <ul class="case-tags">
+                <li>TypeScript</li>
+                <li>Расчёт сметы</li>
+                <li>Заявки с сайта</li>
+              </ul>
+              <div class="case-foot">
+                <span class="case-price">Подобный запуск — от&nbsp;35&nbsp;000&nbsp;₽</span>
+                <a href="https://github.com/vladkorkishkooff-tech/RepairCalc" target="_blank" rel="noopener noreferrer" class="case-link" aria-label="Открыть репозиторий калькулятора ремонта на GitHub">
+                  <span>Код на GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="panel case-card">
+            <figure class="case-media">
+              <img src="/case_wb_ozon.webp" alt="Панель аналитики продаж, маржи и остатков Wildberries и Ozon" width="1200" height="750" loading="eager" decoding="async">
+            </figure>
+            <div class="case-body">
+              <div class="case-top">
+                <span class="pill">B2B-аналитика</span>
+              </div>
+              <h3 class="case-title">Панель продаж WB и&nbsp;Ozon</h3>
+              <p class="case-desc">Единый рабочий дашборд для&nbsp;селлеров: выручка, маржинальность, выкупы, остатки и&nbsp;риски по&nbsp;SKU на&nbsp;одном экране вместо ручной сводки таблиц.</p>
+              <ul class="case-tags">
+                <li>Дашборд</li>
+                <li>API WB / Ozon</li>
+                <li>Финансы и остатки</li>
+              </ul>
+              <div class="case-foot">
+                <span class="case-price">Подобный запуск — от&nbsp;45&nbsp;000&nbsp;₽</span>
+                <a href="https://github.com/vladkorkishkooff-tech/WB-Ozon-Dashboard" target="_blank" rel="noopener noreferrer" class="case-link" aria-label="Открыть репозиторий панели продаж WB и Ozon на GitHub">
+                  <span>Код на GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="panel case-card">
+            <figure class="case-media">
+              <img src="/case_manicure_bot_premium.webp" alt="Telegram-бот для самостоятельной записи клиентов на услуги в салон" width="1200" height="750" loading="eager" decoding="async">
+            </figure>
+            <div class="case-body">
+              <div class="case-top">
+                <span class="pill">Telegram-система</span>
+              </div>
+              <h3 class="case-title">Бот записи и&nbsp;учёта клиентов</h3>
+              <p class="case-desc">Клиент сам выбирает услугу, дату и&nbsp;слот в&nbsp;Telegram. Система ведёт расписание, шлёт подтверждения и&nbsp;снимает ручную переписку с&nbsp;администратора.</p>
+              <ul class="case-tags">
+                <li>Python</li>
+                <li>Telegram Bot API</li>
+                <li>Запись и CRM</li>
+              </ul>
+              <div class="case-foot">
+                <span class="case-price">Подобный запуск — от&nbsp;25&nbsp;000&nbsp;₽</span>
+                <a href="https://github.com/vladkorkishkooff-tech/ManicureBot" target="_blank" rel="noopener noreferrer" class="case-link" aria-label="Открыть репозиторий Telegram-бота записи на GitHub">
+                  <span>Код на GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
-    </div>
+    </section>
 
-    <div class="drawer-footer">
-      <div class="total-calc-row">
-        <span class="total-label">ИТОГО К ОПЛАТЕ:</span>
-        <span class="total-amount" id="drawer-total-amount">275 000 ₽</span>
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Форматы и&nbsp;ориентиры цен</p>
+            <h2 id="services-title" class="section-title">Что собираю под&nbsp;ключ</h2>
+          </div>
+          <p class="section-lead">Точную стоимость и&nbsp;срок фиксирую после короткого разбора задачи. Без&nbsp;скрытых доплат в&nbsp;процессе.</p>
+        </div>
+
+        <ul class="formats-grid">
+          <li class="panel format-card">
+            <div class="format-meta"><span>01 / Telegram</span><span>Быстрый запуск</span></div>
+            <h3>Telegram-системы и&nbsp;автоматизация</h3>
+            <p>Запись клиентов, приём заявок, связка с&nbsp;CRM, таблицами, уведомлениями и&nbsp;AI-обработкой обращений.</p>
+            <ul class="format-list">
+              <li>Бот под ваш сценарий продаж или&nbsp;сервиса</li>
+              <li>Выгрузка лидов в&nbsp;таблицу или&nbsp;CRM</li>
+              <li>14&nbsp;дней поддержки после запуска</li>
+            </ul>
+            <div class="format-foot">
+              <strong class="format-price">от&nbsp;25&nbsp;000&nbsp;₽</strong>
+              <span class="format-term">от&nbsp;2&nbsp;дней</span>
+            </div>
+          </li>
+
+          <li class="panel format-card">
+            <div class="format-meta"><span>02 / Web &amp; B2B</span><span>Инструменты</span></div>
+            <h3>Веб-сервисы и&nbsp;B2B-инструменты</h3>
+            <p>Калькуляторы стоимости, панели аналитики, парсеры реестров, интерактивные карты и&nbsp;сайты под&nbsp;заявки.</p>
+            <ul class="format-list">
+              <li>Чистый быстрый интерфейс под&nbsp;ПК и&nbsp;телефон</li>
+              <li>Интеграция с&nbsp;API, оплатами и&nbsp;Telegram</li>
+              <li>Деплой на ваш сервер или&nbsp;облако</li>
+            </ul>
+            <div class="format-foot">
+              <strong class="format-price">от&nbsp;35&nbsp;000&nbsp;₽</strong>
+              <span class="format-term">5–10&nbsp;дней</span>
+            </div>
+          </li>
+
+          <li class="panel format-card">
+            <div class="format-meta"><span>03 / AI Video</span><span>Охваты</span></div>
+            <h3>Кодовый видеоконвейер</h3>
+            <p>Настраиваемый пайплайн генерации вертикальных роликов: текст, озвучка, графика, субтитры и&nbsp;пакетный рендер.</p>
+            <ul class="format-list">
+              <li>Повторяемый визуальный стиль канала</li>
+              <li>Автосборка роликов без&nbsp;ручного монтажа</li>
+              <li>Передача кода и&nbsp;инструкции запуска</li>
+            </ul>
+            <div class="format-foot">
+              <strong class="format-price">от&nbsp;45&nbsp;000&nbsp;₽</strong>
+              <span class="format-term">7–14&nbsp;дней</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="panel audit-bar">
+          <div class="audit-copy">
+            <h3>Не&nbsp;уверены, с&nbsp;чего начать?</h3>
+            <p>Опишите задачу в&nbsp;двух строках — разберу узкие места и&nbsp;верну план запуска с&nbsp;ценой и&nbsp;сроком.</p>
+          </div>
+          <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">Разобрать задачу в Telegram</a>
+        </div>
       </div>
+    </section>
 
-      <a href="#" class="btn-send-telegram" id="btn-send-tg" target="_blank" rel="noopener noreferrer">
-        <span>ОТПРАВИТЬ СМЕТУ В TELEGRAM</span>
-        <span>→</span>
-      </a>
-    </div>
-  </aside>
+    <section id="process" class="section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Порядок работы</p>
+            <h2 id="process-title" class="section-title">Четыре шага до&nbsp;рабочей системы</h2>
+          </div>
+        </div>
 
-  <!-- Preloader Screen -->
-  <div class="scene-preloader" id="preloader">
-    <div class="preloader-brand">ATELIER COUTURE</div>
-    <div class="preloader-track">
-      <div class="preloader-bar" id="preloader-bar"></div>
-    </div>
-  </div>
+        <ol class="panel process-grid">
+          <li class="tile step-card">
+            <span class="step-num">01</span>
+            <h3>Разбор</h3>
+            <p>Уточняем цель, входы, интеграции и&nbsp;лишние звенья, которые можно убрать.</p>
+            <p class="step-result"><span>На выходе</span>Список задач и&nbsp;схема</p>
+          </li>
+          <li class="tile step-card">
+            <span class="step-num">02</span>
+            <h3>Оценка</h3>
+            <p>Делим проект на&nbsp;понятные этапы с&nbsp;фиксированной суммой и&nbsp;датой сдачи.</p>
+            <p class="step-result"><span>На выходе</span>Точная цена и&nbsp;срок</p>
+          </li>
+          <li class="tile step-card">
+            <span class="step-num">03</span>
+            <h3>Сборка</h3>
+            <p>Пишу код, подключаю API и&nbsp;показываю рабочую сборку на&nbsp;промежуточном этапе.</p>
+            <p class="step-result"><span>На выходе</span>Тестовый стенд</p>
+          </li>
+          <li class="tile step-card">
+            <span class="step-num">04</span>
+            <h3>Запуск</h3>
+            <p>Выкатываю в&nbsp;продакшен, передаю исходники и&nbsp;остаюсь на&nbsp;связи для&nbsp;правок.</p>
+            <p class="step-result"><span>На выходе</span>Система + 14&nbsp;дней поддержки</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  <!-- ==========================================================================
-       THREE.JS R160 3D ENGINE SCRIPT
-       ========================================================================== -->
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-
-    // --------------------------------------------------------------------------
-    // 1. DATA SPECIFICATION (SERVICES & PRICING)
-    // --------------------------------------------------------------------------
-    const DETAILING_SERVICES = [
-      {
-        id: 'ceramic_glass',
-        name: 'Bespoke Ceramic Glass Infusion',
-        meta: '3 слоя кварцевого лака 9H • Глубокий зеркальный блеск',
-        price: 65000,
-        selected: true,
-        shader: 'ceramic'
-      },
-      {
-        id: 'ppf_satin',
-        name: 'Hand-Tailored Paint Protection Film',
-        meta: 'XPEL Stealth 200 мкм • Сатиновая матовая броня',
-        price: 210000,
-        selected: true,
-        shader: 'satin'
-      },
-      {
-        id: 'tint_athermal',
-        name: 'Athermal Crystal Window Tint',
-        meta: 'Llumar ATR 15% • Блокировка 99% солнечной радиации',
-        price: 22000,
-        selected: false,
-        shader: 'ceramic'
-      },
-      {
-        id: 'interior_leather',
-        name: 'Haute Horlogerie Leather Preservation',
-        meta: 'Кварцевая консервация кожи и алькантары',
-        price: 45000,
-        selected: false,
-        shader: 'ceramic'
-      },
-      {
-        id: 'titanium_caliper',
-        name: 'Brembo Gold Caliper Enamel',
-        meta: 'Термостойкая эмаль суппортов в шампань/золото',
-        price: 28000,
-        selected: false,
-        shader: 'ceramic'
-      }
-    ];
-
-    // --------------------------------------------------------------------------
-    // 2. THREE.JS SCENE SETUP MATCHING THE LUXURY SHOWROOM
-    // --------------------------------------------------------------------------
-    const stage = document.getElementById('webgl-stage');
-
-    const scene = new THREE.Scene();
-    // Warm dark background fog matching mockup
-    scene.background = new THREE.Color(0x0a0908);
-    scene.fog = new THREE.Fog(0x0a0908, 6, 18);
-
-    const camera = new THREE.PerspectiveCamera(36, stage.clientWidth / stage.clientHeight, 0.1, 50);
-    // Exact 3/4 front angle as in mockup
-    camera.position.set(3.4, 1.45, -3.9);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(stage.clientWidth, stage.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    stage.appendChild(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.05;
-    controls.target.set(0.0, 0.42, 0.0);
-    controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    controls.minDistance = 2.5;
-    controls.maxDistance = 8.5;
-
-    // Warm Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xffecd2, 1.1);
-    scene.add(ambientLight);
-
-    // Warm Key Light on the car hood
-    const warmKey = new THREE.SpotLight(0xfff0d8, 5.0);
-    warmKey.position.set(3, 6, -3);
-    warmKey.angle = Math.PI / 4.5;
-    warmKey.penumbra = 0.8;
-    scene.add(warmKey);
-
-    // Soft Fill Light from opposite side
-    const fillLight = new THREE.DirectionalLight(0xb5c6e8, 1.0);
-    fillLight.position.set(-4, 4, 3);
-    scene.add(fillLight);
-
-    // Warm Bronze Backlight creating rim reflections on car curves
-    const bronzeRim = new THREE.DirectionalLight(0xd4b07b, 2.8);
-    bronzeRim.position.set(0, 2.5, 4.5);
-    scene.add(bronzeRim);
-
-    // --------------------------------------------------------------------------
-    // 3. BESPOKE TURNTABLE PEDESTAL (NERO MARQUINA + GOLD NEON RING)
-    // --------------------------------------------------------------------------
-    const turntableGroup = new THREE.Group();
-    scene.add(turntableGroup);
-
-    // Nero Marquina Dark Marble Disk
-    const pedestalGeo = new THREE.CylinderGeometry(2.85, 2.95, 0.08, 64);
-    const pedestalMat = new THREE.MeshStandardMaterial({
-      color: 0x11100e,
-      roughness: 0.18,
-      metalness: 0.25
-    });
-    const pedestalMesh = new THREE.Mesh(pedestalGeo, pedestalMat);
-    pedestalMesh.position.y = -0.04;
-    turntableGroup.add(pedestalMesh);
-
-    // Glowing Golden Neon Ring around turntable edge
-    const goldRingGeo = new THREE.TorusGeometry(2.88, 0.015, 16, 100);
-    const goldRingMat = new THREE.MeshBasicMaterial({
-      color: 0xffdfad
-    });
-    const goldRingMesh = new THREE.Mesh(goldRingGeo, goldRingMat);
-    goldRingMesh.rotation.x = Math.PI / 2;
-    goldRingMesh.position.y = 0.002;
-    turntableGroup.add(goldRingMesh);
-
-    // --------------------------------------------------------------------------
-    // 4. BESPOKE PBR SHADERS (CERAMIC VS SATIN PPF)
-    // --------------------------------------------------------------------------
-    const materials = {
-      // Bespoke Ceramic Glass Infusion (Mirror Deep Gloss)
-      ceramic: new THREE.MeshPhysicalMaterial({
-        color: 0x181716,
-        metalness: 0.12,
-        roughness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.02,
-        reflectivity: 0.98
-      }),
-      // Hand-Tailored Paint Protection Film (Satin Matte Sheen)
-      satin: new THREE.MeshPhysicalMaterial({
-        color: 0x242220,
-        metalness: 0.08,
-        roughness: 0.46,
-        clearcoat: 0.75,
-        clearcoatRoughness: 0.44
-      }),
-      // Glass
-      glass: new THREE.MeshPhysicalMaterial({
-        color: 0x08080a,
-        metalness: 0.05,
-        roughness: 0.0,
-        transmission: 0.18,
-        opacity: 0.94,
-        transparent: true,
-        ior: 1.52
-      }),
-      // Caliper Champagne Gold
-      caliperGold: new THREE.MeshStandardMaterial({
-        color: 0xd4b07b,
-        metalness: 0.85,
-        roughness: 0.22
-      }),
-      // Titanium Rims
-      rimTitanium: new THREE.MeshStandardMaterial({
-        color: 0x2b2927,
-        metalness: 0.88,
-        roughness: 0.28
-      })
-    };
-
-    let carBodyMesh = null;
-    let isRotating = true;
-    let needsRender = true;
-    function requestRender() { needsRender = true; }
-
-    // --------------------------------------------------------------------------
-    // 5. LOAD CAR MODEL (FERRARI 458 + DRACO + SHADOW)
-    // --------------------------------------------------------------------------
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
-
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.setDRACOLoader(dracoLoader);
-
-    // Contact shadow
-    const shadowTex = new THREE.TextureLoader().load(
-      'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari_ao.png',
-      () => requestRender()
-    );
-    const shadowMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.655 * 4, 1.3 * 4),
-      new THREE.MeshBasicMaterial({
-        map: shadowTex,
-        blending: THREE.MultiplyBlending,
-        toneMapped: false,
-        transparent: true,
-        opacity: 0.92
-      })
-    );
-    shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.renderOrder = 2;
-    turntableGroup.add(shadowMesh);
-
-    gltfLoader.load(
-      'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari.glb',
-      (gltf) => {
-        const car = gltf.scene.children[0];
-
-        car.traverse((node) => {
-          if (node.isMesh) {
-            node.castShadow = true;
-            node.receiveShadow = true;
-            const name = (node.name || '').toLowerCase();
-            if (name.includes('body')) {
-              carBodyMesh = node;
-              node.material = materials.ceramic;
-            } else if (name.includes('glass')) {
-              node.material = materials.glass;
-            } else if (name.includes('brake') || name.includes('caliper')) {
-              node.material = materials.caliperGold;
-            } else if (name.includes('rim')) {
-              node.material = materials.rimTitanium;
-            }
-          }
-        });
-
-        turntableGroup.add(car);
-
-        // Preloader Complete
-        document.getElementById('preloader-bar').style.width = '100%';
-        setTimeout(() => {
-          document.getElementById('preloader').classList.add('fade-out');
-        }, 350);
-
-        requestRender();
-      },
-      (xhr) => {
-        if (xhr.lengthComputable) {
-          const pct = Math.round((xhr.loaded / xhr.total) * 100);
-          document.getElementById('preloader-bar').style.width = pct + '%';
-        }
-      },
-      (err) => {
-        console.error('Model load error:', err);
-      }
-    );
-
-    // --------------------------------------------------------------------------
-    // 6. RENDER LOOP (WITH DIRTY RENDERING OPTIMIZATION)
-    // --------------------------------------------------------------------------
-    function renderLoop() {
-      requestAnimationFrame(renderLoop);
-
-      if (isRotating) {
-        turntableGroup.rotation.y += 0.003;
-        needsRender = true;
-      }
-
-      controls.update();
-
-      if (needsRender) {
-        renderer.render(scene, camera);
-        needsRender = false;
-      }
-    }
-    renderLoop();
-
-    controls.addEventListener('change', () => requestRender());
-
-    window.addEventListener('resize', () => {
-      camera.aspect = stage.clientWidth / stage.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(stage.clientWidth, stage.clientHeight);
-      requestRender();
-    });
-
-    // --------------------------------------------------------------------------
-    // 7. CARD SWITCHER: CERAMIC VS PPF SATIN SHADERS
-    // --------------------------------------------------------------------------
-    const cardCeramic = document.getElementById('card-ceramic');
-    const cardPpf = document.getElementById('card-ppf');
-
-    function applyShader(mode) {
-      if (!carBodyMesh) return;
-      if (mode === 'ceramic') {
-        carBodyMesh.material = materials.ceramic;
-        cardCeramic.classList.add('active');
-        cardPpf.classList.remove('active');
-      } else {
-        carBodyMesh.material = materials.satin;
-        cardPpf.classList.add('active');
-        cardCeramic.classList.remove('active');
-      }
-      requestRender();
-    }
-
-    cardCeramic.addEventListener('click', () => applyShader('ceramic'));
-    cardPpf.addEventListener('click', () => applyShader('satin'));
-
-    // --------------------------------------------------------------------------
-    // 8. TURNTABLE ARROWS (← →) & ROTATION TOGGLE
-    // --------------------------------------------------------------------------
-    const btnPrev = document.getElementById('btn-prev-angle');
-    const btnNext = document.getElementById('btn-next-angle');
-    const rotateStatus = document.getElementById('rotate-status-label');
-
-    btnPrev.addEventListener('click', () => {
-      turntableGroup.rotation.y -= 0.35;
-      requestRender();
-    });
-
-    btnNext.addEventListener('click', () => {
-      turntableGroup.rotation.y += 0.35;
-      requestRender();
-    });
-
-    rotateStatus.addEventListener('click', () => {
-      isRotating = !isRotating;
-      rotateStatus.textContent = isRotating ? '[ ПОДИУМ: ВРАЩЕНИЕ ]' : '[ ПОДИУМ: СТАТИКА ]';
-      requestRender();
-    });
-
-    // --------------------------------------------------------------------------
-    // 9. BESPOKE INQUIRY DRAWER & TELEGRAM DEEPLINK
-    // --------------------------------------------------------------------------
-    const drawer = document.getElementById('inquiry-drawer');
-    const btnOpenInquiry = document.getElementById('btn-open-inquiry');
-    const btnCloseDrawer = document.getElementById('btn-close-drawer');
-    const drawerOptionsList = document.getElementById('drawer-options-list');
-    const drawerTotalAmount = document.getElementById('drawer-total-amount');
-    const btnSendTg = document.getElementById('btn-send-tg');
-
-    btnOpenInquiry.addEventListener('click', () => {
-      drawer.classList.add('open');
-    });
-
-    btnCloseDrawer.addEventListener('click', () => {
-      drawer.classList.remove('open');
-    });
-
-    function renderDrawerOptions() {
-      drawerOptionsList.innerHTML = '';
-      let sum = 0;
-      const receiptLines = [
-        '====================================',
-        'ATELIER COUTURE // HAUTE PRESERVATION',
-        'BESPOKE INQUIRY SPECIFICATION',
-        'Автомобиль: Ferrari 458 Italia',
-        '====================================',
-        ''
-      ];
-
-      DETAILING_SERVICES.forEach((srv) => {
-        if (srv.selected) {
-          sum += srv.price;
-          receiptLines.push(`• ${srv.name} — ${srv.price.toLocaleString('ru-RU')} ₽`);
-        }
-
-        const card = document.createElement('div');
-        card.className = `drawer-option-card ${srv.selected ? 'selected' : ''}`;
-        card.innerHTML = `
-          <div style="display:flex; align-items:center;">
-            <div class="css-checkbox-square"></div>
+    <section id="brief-quiz" class="section" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="panel quiz-shell">
+          <div class="quiz-head">
             <div>
-              <div class="opt-name">${srv.name}</div>
-              <div class="opt-meta">${srv.meta}</div>
+              <p class="section-label">Быстрая оценка</p>
+              <h2 id="quiz-title" class="section-title">Соберите мини-ТЗ за&nbsp;минуту</h2>
+            </div>
+            <div class="quiz-progress" aria-live="polite">
+              <span data-quiz-progress-label>01 / 04</span>
+              <div class="quiz-track"><i data-quiz-progress-bar></i></div>
             </div>
           </div>
-          <div class="opt-price">${srv.price.toLocaleString('ru-RU')} ₽</div>
-        `;
-        card.addEventListener('click', () => {
-          srv.selected = !srv.selected;
-          if (srv.id === 'ppf_satin' && srv.selected) applyShader('satin');
-          if (srv.id === 'ceramic_glass' && srv.selected) applyShader('ceramic');
-          renderDrawerOptions();
-        });
-        drawerOptionsList.appendChild(card);
-      });
 
-      drawerTotalAmount.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+          <form class="quiz-form" data-quiz-form novalidate>
+            <fieldset class="quiz-step is-active" data-quiz-step="0">
+              <legend>1. Какую систему нужно собрать?</legend>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option is-selected" aria-pressed="true" data-quiz-option data-field="type" data-value="Telegram-система и автоматизация">Telegram-система и&nbsp;автоматизация</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="type" data-value="Веб-сервис / B2B-инструмент">Веб-сервис / B2B-инструмент</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="type" data-value="Кодовый видеоконвейер">Кодовый видеоконвейер</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="type" data-value="Свой запрос / комплекс под ключ">Комплекс под&nbsp;ключ</button>
+              </div>
+            </fieldset>
 
-      receiptLines.push('');
-      receiptLines.push(`ИТОГО: ${sum.toLocaleString('ru-RU')} ₽`);
-      receiptLines.push('Срок: 4-5 рабочих дней в чистой зоне ISO 7');
-      receiptLines.push('Гарантия: 5 лет (сертификат)');
-      receiptLines.push('------------------------------------');
-      receiptLines.push('Запрос сформирован через 3D Atelier Couture');
+            <fieldset class="quiz-step" data-quiz-step="1">
+              <legend>2. Когда нужен запуск?</legend>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="timeline" data-value="Срочно, до недели">Срочно, до&nbsp;недели</button>
+                <button type="button" class="quiz-option is-selected" aria-pressed="true" data-quiz-option data-field="timeline" data-value="1–2 недели">1–2&nbsp;недели</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="timeline" data-value="В течение месяца">В&nbsp;течение месяца</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="timeline" data-value="Пока планирую">Пока планирую</button>
+              </div>
+            </fieldset>
 
-      const fullText = receiptLines.join('\n');
-      btnSendTg.href = 'https://t.me/thor_bakin?text=' + encodeURIComponent(fullText);
-    }
+            <fieldset class="quiz-step" data-quiz-step="2">
+              <legend>3. Комфортный ориентир бюджета?</legend>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="budget" data-value="до 30 000 ₽">до&nbsp;30&nbsp;000&nbsp;₽</button>
+                <button type="button" class="quiz-option is-selected" aria-pressed="true" data-quiz-option data-field="budget" data-value="30–60 000 ₽">30–60&nbsp;000&nbsp;₽</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="budget" data-value="60–120 000 ₽">60–120&nbsp;000&nbsp;₽</button>
+                <button type="button" class="quiz-option" aria-pressed="false" data-quiz-option data-field="budget" data-value="Обсудим после оценки">Обсудим после оценки</button>
+              </div>
+            </fieldset>
 
-    renderDrawerOptions();
+            <fieldset class="quiz-step" data-quiz-step="3">
+              <legend>4. Готовая сводка для&nbsp;отправки</legend>
+              <div class="quiz-contact-grid">
+                <label class="quiz-field">
+                  <span>Имя или&nbsp;контакт (по&nbsp;желанию)</span>
+                  <input type="text" data-quiz-name placeholder="Как к вам обращаться">
+                </label>
+                <label class="quiz-field">
+                  <span>Кратко о&nbsp;задаче (по&nbsp;желанию)</span>
+                  <input type="text" data-quiz-notes placeholder="Ниша, ссылка или главный результат">
+                </label>
+              </div>
+              <pre class="quiz-summary" data-quiz-summary></pre>
+              <p class="quiz-status" data-quiz-status aria-live="polite"></p>
+              <div class="quiz-result-btns">
+                <button type="button" class="btn btn-primary" data-quiz-copy-open>Скопировать и&nbsp;открыть Telegram</button>
+                <button type="button" class="btn btn-secondary" data-quiz-copy>Только скопировать сводку</button>
+              </div>
+            </fieldset>
 
-  </script>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-secondary" data-quiz-back disabled>Назад</button>
+              <button type="button" class="btn btn-primary" data-quiz-next>Дальше</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Подтверждённые отзывы · Профи.ру</p>
+            <h2 id="reviews-title" class="section-title">Что говорят клиенты</h2>
+          </div>
+          <a href="https://profi.ru/profile/KorkishkoVI/#reviews-tab" target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>Проверить на Профи.ру</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <div class="panel reviews-grid">
+          <figure class="review-feature">
+            <p class="review-rating"><span aria-hidden="true">★★★★★</span>5 из&nbsp;5</p>
+            <blockquote>«Влад помог настроить интерактивную карту с&nbsp;кликабельными зонами. Дополнительно сделал удобный инструмент для&nbsp;обновлений, подробно объяснил работу и&nbsp;провёл созвон. Идеально.»</blockquote>
+            <figcaption>
+              <div class="review-author">
+                <span class="tile review-avatar" aria-hidden="true">Е</span>
+                <p><b>Елизавета</b><span>Сайт и&nbsp;интерактивная карта · 7&nbsp;мая 2026</span></p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="review-side">
+            <figure class="tile review-small">
+              <blockquote>«Специалист полностью выполнил задачи и&nbsp;учёл все правки.»</blockquote>
+              <figcaption>
+                <div class="review-author">
+                  <span class="tile review-avatar" aria-hidden="true">Д</span>
+                  <p><b>Дмитрий</b><span>Автоматизация задачи · 17&nbsp;мая 2026</span></p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="tile review-small">
+              <blockquote>«Молодой, но&nbsp;знающий специалист. Соблюдает сроки, договорённости по&nbsp;цене. Приятно удивлён.»</blockquote>
+              <figcaption>
+                <div class="review-author">
+                  <span class="tile review-avatar" aria-hidden="true">В</span>
+                  <p><b>Владимир</b><span>Создание форумов · 3&nbsp;мая 2026</span></p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Вопросы перед стартом</p>
+            <h2 id="faq-title" class="section-title">Коротко о&nbsp;главном</h2>
+          </div>
+        </div>
+
+        <div class="panel faq-panel">
+          <details class="faq-item" data-faq-item>
+            <summary><span class="faq-n">01</span><span class="faq-q">Сколько времени занимает запуск?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>Telegram-бот или&nbsp;автоматизация — от&nbsp;2&nbsp;дней. Веб-сервис или&nbsp;B2B-инструмент — 5–10&nbsp;рабочих дней. Кодовый видеоконвейер под&nbsp;ключ — 7–14&nbsp;дней. Точный срок фиксирую до&nbsp;старта.</p>
+          </details>
+          <details class="faq-item" data-faq-item>
+            <summary><span class="faq-n">02</span><span class="faq-q">Можно обратиться без&nbsp;готового ТЗ?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>Да. Достаточно описать бизнес-задачу своими словами или&nbsp;заполнить мини-ТЗ выше — структуру и&nbsp;технические детали соберём на&nbsp;разборе.</p>
+          </details>
+          <details class="faq-item" data-faq-item>
+            <summary><span class="faq-n">03</span><span class="faq-q">Как устроена оплата?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>По&nbsp;этапам: предоплата за&nbsp;старт, показ рабочей версии на&nbsp;тестовом стенде и&nbsp;финальный расчёт перед передачей в&nbsp;продакшен.</p>
+          </details>
+          <details class="faq-item" data-faq-item>
+            <summary><span class="faq-n">04</span><span class="faq-q">Дорабатываете уже существующие проекты?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>Да, если есть доступы к&nbsp;коду или&nbsp;сервисам. Сначала провожу быстрый аудит и&nbsp;говорю, что проще починить, а&nbsp;что лучше пересобрать.</p>
+          </details>
+          <details class="faq-item" data-faq-item>
+            <summary><span class="faq-n">05</span><span class="faq-q">Что входит в&nbsp;14&nbsp;дней поддержки?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>Исправление сбоев в&nbsp;реализованной логике, ответы по&nbsp;работе системы и&nbsp;мелкие корректировки после выхода на&nbsp;реальную нагрузку.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="panel contact-block">
+          <div class="contact-copy">
+            <p class="section-label">Прямой контакт</p>
+            <h2 id="contact-title" class="section-title">Обсудим вашу задачу</h2>
+            <p class="section-lead">Напишите в&nbsp;Telegram — отвечаю лично, обычно в&nbsp;течение дня. Вернусь с&nbsp;планом, сроком и&nbsp;оценкой.</p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer" class="tile contact-row contact-row--main">
+                <span>Telegram</span>
+                <b>Влад Коркишко</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:vlad.korkishkooff@gmail.com" class="tile contact-row">
+                <span>Почта</span>
+                <b>vlad.korkishkooff@gmail.com</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/79521049810" target="_blank" rel="noopener noreferrer" class="tile contact-row">
+                <span>WhatsApp</span>
+                <b>+7&nbsp;952&nbsp;104-98-10</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="panel footer-panel">
+        <div class="footer-top">
+          <a href="#top" class="logo" aria-label="Влад Коркишко — наверх">
+            <span class="logo-mark" aria-hidden="true">ВК</span>
+            <span class="logo-text">
+              <span class="logo-name">Влад Коркишко</span>
+              <span class="logo-role">Инженер автоматизации и&nbsp;AI-продюсер</span>
+            </span>
+          </a>
+          <nav class="footer-links" aria-label="Ссылки в подвале">
+            <a href="#cases">4&nbsp;кейса</a>
+            <a href="#services">Форматы</a>
+            <a href="#brief-quiz">Мини-ТЗ</a>
+            <a href="https://github.com/vladkorkishkooff-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://profi.ru/profile/KorkishkoVI/" target="_blank" rel="noopener noreferrer">Профи.ру</a>
+            <a href="https://t.me/ThorBakiN" target="_blank" rel="noopener noreferrer">Telegram</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Влад Коркишко</p>
+          <p>Ориентиры цен не&nbsp;являются публичной офертой — состав и&nbsp;срок фиксируются до&nbsp;старта.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js?v=20261220" defer></script>
 </body>
 </html>

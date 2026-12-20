@@ -1,4 +1,10 @@
 {
+  "name": "vlad-korkishko-engineer",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/verify.mjs",
+    "check": "node scripts/verify.mjs"
+  },
   "dependencies": {
     "playwright": "^1.60.0"
   }
