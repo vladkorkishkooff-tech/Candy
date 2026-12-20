@@ -1,31 +1,37 @@
 /* ==========================================================================
-   Влад Коркишко — Pure Black & White Monochrome Glassmorphism (Mobile-First)
+   Влад Коркишко — Pure B&W Monochrome Glassmorphism & 60 FPS GPU Motion
+   Zero custom cursor, zero scroll-jacking, GPU-composited transform/opacity.
    ========================================================================== */
 
 :root {
-  --bg: #080809;
-  --bg-2: #111112;
-  --text: #F5F5F5;
-  --text-2: #B0B0B3;
-  --text-3: #757579;
+  --bg: #070708;
+  --bg-2: #101012;
+  --text: #F6F6F6;
+  --text-2: #B2B2B6;
+  --text-3: #76767B;
 
   --line: rgba(255, 255, 255, 0.085);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --line-hover: rgba(255, 255, 255, 0.30);
-  --grid: rgba(255, 255, 255, 0.032);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-hover: rgba(255, 255, 255, 0.34);
+  --grid: rgba(255, 255, 255, 0.036);
 
-  --panel: radial-gradient(115% 150% at 88% 0%, rgba(255, 255, 255, 0.075), transparent 46%),
-           linear-gradient(180deg, #131314, #0A0A0B);
-  --panel-bezel: rgba(255, 255, 255, 0.05);
-  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 28px 72px rgba(0, 0, 0, 0.55);
+  /* Richer monochrome liquid-glass surfaces */
+  --panel: radial-gradient(125% 155% at 85% 0%, rgba(255, 255, 255, 0.11), transparent 48%),
+           linear-gradient(180deg, rgba(26, 26, 28, 0.72), rgba(11, 11, 12, 0.86));
+  --panel-bezel: rgba(255, 255, 255, 0.065);
+  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+                  0 28px 72px rgba(0, 0, 0, 0.56);
 
-  --tile: linear-gradient(160deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.02));
-  --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 36px rgba(0, 0, 0, 0.36);
+  --tile: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025) 60%, rgba(255, 255, 255, 0.05));
+  --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                 inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+                 0 16px 36px rgba(0, 0, 0, 0.38);
 
-  --btn-bg: #F5F5F5;
+  --btn-bg: #F6F6F6;
   --btn-hover: #FFFFFF;
-  --btn-text: #080809;
-  --ui: rgba(255, 255, 255, 0.065);
+  --btn-text: #070708;
+  --ui: rgba(255, 255, 255, 0.075);
 
   --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -54,9 +60,10 @@ body {
   overflow-x: clip;
   background-color: var(--bg);
   background-image:
+    radial-gradient(60% 42% at 50% 0%, rgba(255, 255, 255, 0.085), transparent 72%),
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 100% 100%, 64px 64px, 64px 64px;
   background-position: center top;
   color: var(--text);
   font: 400 16px/1.55 var(--font);
@@ -120,7 +127,67 @@ blockquote {
 }
 
 /* ==========================================================================
-   Shared Surfaces & Controls
+   60 FPS GPU Keyframes & Reveal System
+   ========================================================================== */
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glass-glint {
+  0%, 72% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+  }
+  80% {
+    opacity: 0.45;
+  }
+  92% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-anim {
+  animation: hero-enter 0.65s var(--ease) var(--delay, 0ms) both;
+}
+
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s var(--ease) var(--rv-delay, 0ms),
+              transform 0.6s var(--ease) var(--rv-delay, 0ms);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   Shared Frosted Glass Surfaces & Controls
    ========================================================================== */
 
 .section {
@@ -165,6 +232,8 @@ blockquote {
   border-radius: var(--radius);
   background: var(--panel);
   box-shadow: var(--panel-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+          backdrop-filter: blur(18px) saturate(110%);
 }
 
 .panel::before {
@@ -182,7 +251,7 @@ blockquote {
   inset: -1px;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.34) 34%, transparent 62%) top / 100% 1px no-repeat;
+  background: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.46) 32%, rgba(255, 255, 255, 0.14) 52%, transparent 72%) top / 100% 1px no-repeat;
 }
 
 .tile {
@@ -190,11 +259,13 @@ blockquote {
   border-radius: var(--radius-tile);
   background: var(--tile);
   box-shadow: var(--tile-shadow);
-  -webkit-backdrop-filter: blur(20px);
-          backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+          backdrop-filter: blur(18px) saturate(110%);
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -205,11 +276,14 @@ blockquote {
   border-radius: var(--radius-sm);
   font: 600 15px/1 var(--font);
   white-space: nowrap;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+  transition: background-color 0.22s var(--ease),
+              border-color 0.22s var(--ease),
+              transform 0.22s var(--ease),
+              box-shadow 0.22s var(--ease);
 }
 
 .btn:active {
-  transform: scale(0.985);
+  transform: scale(0.975);
 }
 
 .btn[disabled] {
@@ -221,6 +295,7 @@ blockquote {
   width: 16px;
   height: 16px;
   flex: none;
+  transition: transform 0.25s var(--ease);
 }
 
 .btn-large {
@@ -236,13 +311,31 @@ blockquote {
 }
 
 .btn-primary {
-  background: var(--btn-bg);
+  background: linear-gradient(180deg, #FFFFFF, #EAEAEA);
   color: var(--btn-text);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 10px 28px rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+              inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+              0 10px 28px rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  pointer-events: none;
+  animation: glass-glint 6.5s var(--ease) infinite;
 }
 
 .btn-primary:hover {
   background: var(--btn-hover);
+  transform: translate3d(0, -1px, 0);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 14px 34px rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:hover svg {
+  transform: translate3d(2px, -2px, 0);
 }
 
 .btn-secondary {
@@ -256,6 +349,12 @@ blockquote {
 
 .btn-secondary:hover {
   border-color: var(--line-hover);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-secondary:hover svg {
+  transform: translate3d(0, 2px, 0);
 }
 
 .icon-btn {
@@ -268,21 +367,27 @@ blockquote {
   border-radius: 50%;
   background: var(--tile);
   box-shadow: var(--tile-shadow);
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.15s var(--ease);
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease), transform 0.22s var(--ease);
 }
 
 .icon-btn svg {
   width: 18px;
   height: 18px;
+  transition: transform 0.25s var(--ease);
 }
 
 .icon-btn:hover {
   border-color: var(--line-hover);
-  background-color: var(--ui);
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translate3d(0, -1px, 0);
+}
+
+.icon-btn:hover svg {
+  transform: translate3d(2px, -2px, 0);
 }
 
 .icon-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .text-link {
@@ -307,10 +412,15 @@ blockquote {
   width: 15px;
   height: 15px;
   flex: none;
+  transition: transform 0.22s var(--ease);
+}
+
+.text-link:hover svg {
+  transform: translate3d(2px, -2px, 0);
 }
 
 /* ==========================================================================
-   Header — Floating Pure Monochrome Frosted Glass Bar
+   Header — Floating Pure Monochrome Liquid-Glass Bar
    ========================================================================== */
 
 .header {
@@ -333,12 +443,15 @@ blockquote {
   width: min(var(--container), 100%);
   min-height: 56px;
   padding: 7px 8px 7px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 18px;
-  background: linear-gradient(120deg, rgba(28, 28, 30, 0.74), rgba(9, 9, 10, 0.84));
-  -webkit-backdrop-filter: blur(22px);
-          backdrop-filter: blur(22px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 14px 36px rgba(0, 0, 0, 0.42);
+  background: linear-gradient(125deg, rgba(34, 34, 36, 0.68), rgba(10, 10, 11, 0.8));
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+          backdrop-filter: blur(24px) saturate(115%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+              0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 .header-inner::before {
@@ -347,11 +460,12 @@ blockquote {
   inset: -1px;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.5) 30%, transparent 56%) top / 100% 1px no-repeat;
+  background: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.62) 28%, rgba(255, 255, 255, 0.16) 48%, transparent 64%) top / 100% 1px no-repeat;
 }
 
 .header.scrolled .header-inner {
   border-color: var(--line-hover);
+  background: linear-gradient(125deg, rgba(24, 24, 26, 0.84), rgba(8, 8, 9, 0.92));
 }
 
 .logo {
@@ -366,7 +480,7 @@ blockquote {
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
   background: var(--tile);
   box-shadow: var(--tile-shadow);
@@ -455,7 +569,7 @@ blockquote {
   height: 1.5px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+  transition: transform 0.22s var(--ease), opacity 0.2s var(--ease);
 }
 
 .nav-mobile[open] .menu-btn span:nth-child(1) {
@@ -479,12 +593,13 @@ blockquote {
   flex-direction: column;
   gap: 4px;
   padding: 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 18px;
-  background: rgba(14, 14, 15, 0.96);
-  -webkit-backdrop-filter: blur(22px);
-          backdrop-filter: blur(22px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.6);
+  background: rgba(14, 14, 16, 0.94);
+  -webkit-backdrop-filter: blur(24px);
+          backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.62);
+  animation: step-in 0.22s var(--ease) both;
 }
 
 .nav-mobile-panel .nav-link {
@@ -498,7 +613,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   Hero — Visual-First, Minimal Text, Pure B&W Glass (1440px & 390px Fit)
+   Hero — Visual-First, Minimal Copy, Frosted B&W Glass (1440px & 390px)
    ========================================================================== */
 
 .hero {
@@ -507,7 +622,6 @@ blockquote {
   flex-direction: column;
   min-height: 100svh;
   padding-top: 86px;
-  background: radial-gradient(75% 65% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 72%);
 }
 
 .hero-inner {
@@ -515,7 +629,7 @@ blockquote {
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding-bottom: 28px;
+  padding-bottom: 26px;
 }
 
 .hero-grid {
@@ -524,7 +638,7 @@ blockquote {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
   gap: 44px;
-  padding: 20px 0 28px;
+  padding: 18px 0 26px;
 }
 
 .hero-copy {
@@ -532,6 +646,7 @@ blockquote {
 }
 
 .hero-kicker {
+  display: inline-block;
   font: 600 11.5px/1.2 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -562,7 +677,7 @@ blockquote {
   margin-top: 26px;
 }
 
-/* Real Visual Frosted-Glass Bento Showcase (Desktop & Mobile!) */
+/* Frosted Liquid-Glass Hero Visual Showcase */
 .hero-visual {
   display: grid;
   grid-template-columns: 0.86fr 1.14fr;
@@ -570,21 +685,23 @@ blockquote {
   gap: 12px;
   height: 440px;
   padding: 12px;
+  overflow: hidden;
 }
 
 .hero-shot {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
   background: var(--bg-2);
-  transition: border-color 0.25s var(--ease), transform 0.35s var(--ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 28px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.28s var(--ease), transform 0.35s var(--ease);
 }
 
 .hero-shot:hover {
-  border-color: var(--line-hover);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translate3d(0, -3px, 0);
 }
 
 .hero-shot--tall {
@@ -596,14 +713,19 @@ blockquote {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 0.55s var(--ease);
+}
+
+.hero-shot:hover img {
+  transform: scale(1.04);
 }
 
 .hero-shot::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 54px;
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+  height: 58px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.78));
   pointer-events: none;
 }
 
@@ -612,32 +734,41 @@ blockquote {
   left: 10px;
   bottom: 10px;
   z-index: 2;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 9px;
-  background: rgba(10, 10, 11, 0.74);
-  -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(12, 12, 14, 0.72));
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   font: 600 11px/1 var(--mono);
   color: var(--text);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
 }
 
-/* Ultra-clean hairline metrics strip */
+.hero-shot:hover .hero-shot-tag {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* Frosted-Glass Hairline Metrics Bar */
 .hero-metrics {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015));
+  -webkit-backdrop-filter: blur(18px);
+          backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 .metric-item {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 18px 22px;
-}
-
-.metric-item:first-child {
-  padding-left: 0;
+  padding: 16px 22px;
 }
 
 .metric-item + .metric-item {
@@ -660,7 +791,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   Cases — 4 Clean Monochrome Glass Cards
+   Cases — 4 Clean Monochrome Glass Cards with Smooth Hover Motion
    ========================================================================== */
 
 .cases-grid {
@@ -673,11 +804,13 @@ blockquote {
   display: flex;
   flex-direction: column;
   padding: 10px;
-  transition: border-color 0.25s var(--ease);
+  transition: border-color 0.28s var(--ease), transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
 }
 
 .case-card:hover {
   border-color: var(--line-hover);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 34px 80px rgba(0, 0, 0, 0.65);
 }
 
 .case-media {
@@ -685,6 +818,7 @@ blockquote {
   z-index: 1;
   overflow: hidden;
   aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
   border-radius: calc(var(--radius) - 10px);
   background: var(--bg-2);
 }
@@ -694,6 +828,11 @@ blockquote {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 0.55s var(--ease);
+}
+
+.case-card:hover .case-media img {
+  transform: scale(1.03);
 }
 
 .case-body {
@@ -755,6 +894,12 @@ blockquote {
   flex-direction: column;
   gap: 12px;
   padding: 28px;
+  transition: border-color 0.25s var(--ease), transform 0.3s var(--ease);
+}
+
+.format-card:hover {
+  border-color: var(--line-hover);
+  transform: translate3d(0, -3px, 0);
 }
 
 .format-meta {
@@ -840,6 +985,12 @@ blockquote {
   display: flex;
   flex-direction: column;
   padding: 22px;
+  transition: border-color 0.25s var(--ease), transform 0.28s var(--ease);
+}
+
+.step-card:hover {
+  border-color: var(--line-hover);
+  transform: translate3d(0, -2px, 0);
 }
 
 .step-num {
@@ -847,7 +998,7 @@ blockquote {
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   background: var(--tile);
   box-shadow: var(--tile-shadow);
@@ -929,7 +1080,7 @@ blockquote {
   width: 25%;
   height: 100%;
   background: var(--text);
-  transition: width 0.25s var(--ease);
+  transition: width 0.3s var(--ease);
 }
 
 .quiz-form {
@@ -948,6 +1099,7 @@ blockquote {
 .quiz-step.is-active {
   display: grid;
   gap: 14px;
+  animation: step-in 0.28s var(--ease) both;
 }
 
 .quiz-step legend {
@@ -970,20 +1122,21 @@ blockquote {
   padding: 12px 15px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.035);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
   font-size: 14px;
   font-weight: 500;
   text-align: left;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.18s var(--ease);
 }
 
 .quiz-option:hover {
   border-color: var(--line-hover);
+  transform: translate3d(0, -1px, 0);
 }
 
 .quiz-option.is-selected {
   border-color: var(--text);
-  background: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
 }
 
 .quiz-field {
@@ -998,9 +1151,10 @@ blockquote {
   padding: 12px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
   font-size: 15px;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .quiz-field input::placeholder {
@@ -1010,6 +1164,7 @@ blockquote {
 .quiz-field input:focus {
   outline: none;
   border-color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .quiz-contact-grid {
@@ -1020,9 +1175,9 @@ blockquote {
 
 .quiz-summary {
   padding: 16px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: var(--bg-2);
+  background: rgba(12, 12, 14, 0.85);
   font: 500 13.5px/1.58 var(--mono);
   color: var(--text-2);
   white-space: pre-wrap;
@@ -1050,7 +1205,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   Verified Reviews (3 Real Profi.ru Reviews)
+   Verified Reviews
    ========================================================================== */
 
 .reviews-grid {
@@ -1088,6 +1243,12 @@ blockquote {
   flex-direction: column;
   gap: 14px;
   padding: 20px;
+  transition: border-color 0.25s var(--ease), transform 0.28s var(--ease);
+}
+
+.review-small:hover {
+  border-color: var(--line-hover);
+  transform: translate3d(0, -2px, 0);
 }
 
 .review-small blockquote {
@@ -1198,7 +1359,7 @@ blockquote {
   height: 1.5px;
   background: currentColor;
   transform: translate(-50%, -50%);
-  transition: transform 0.2s var(--ease);
+  transition: transform 0.24s var(--ease);
 }
 
 .faq-plus::after {
@@ -1215,6 +1376,10 @@ blockquote {
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--text-2);
+}
+
+.faq-item[open] p {
+  animation: step-in 0.25s var(--ease) both;
 }
 
 /* ==========================================================================
@@ -1245,11 +1410,12 @@ blockquote {
   gap: 14px;
   min-height: 60px;
   padding: 0 18px;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease), transform 0.22s var(--ease);
 }
 
 .contact-row:hover {
   border-color: var(--line-hover);
+  transform: translate3d(0, -1px, 0);
 }
 
 .contact-row span {
@@ -1267,11 +1433,16 @@ blockquote {
   width: 17px;
   height: 17px;
   color: var(--text-3);
+  transition: transform 0.22s var(--ease);
+}
+
+.contact-row:hover svg {
+  transform: translate3d(2px, -2px, 0);
 }
 
 .contact-row--main {
   border-color: transparent;
-  background: var(--btn-bg);
+  background: linear-gradient(180deg, #FFFFFF, #EAEAEA);
   color: var(--btn-text);
 }
 
@@ -1326,7 +1497,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   Responsive — Tablet (<= 1024px) & Mobile-First Priority (390px)
+   Responsive — Tablet (<= 1024px) & Mobile-First 60 FPS (390px)
    ========================================================================== */
 
 @media (max-width: 1024px) {
@@ -1343,7 +1514,6 @@ blockquote {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .metric-item:nth-child(3) {
-    padding-left: 0;
     border-left: 0;
   }
   .metric-item:nth-child(n + 3) {
@@ -1368,6 +1538,13 @@ blockquote {
 }
 
 @media (max-width: 860px) {
+  /* Lighter blur radius on mobile for locked 60 FPS scrolling */
+  .panel,
+  .tile,
+  .hero-metrics {
+    -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+  }
   .header {
     padding: 8px 12px 0;
   }
@@ -1375,6 +1552,8 @@ blockquote {
     min-height: 52px;
     padding: 6px 6px 6px 10px;
     border-radius: 16px;
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
   }
   .header-nav {
     display: none;
@@ -1425,7 +1604,6 @@ blockquote {
     white-space: nowrap;
   }
 
-  /* Mobile-First Hero: Visual + Minimal Copy + Side-by-Side CTAs + 4 Facts inside 390x844 */
   .hero {
     min-height: 100svh;
     padding-top: 68px;
@@ -1483,12 +1661,12 @@ blockquote {
     padding: 4px 7px;
     font-size: 9.5px;
   }
+  .hero-metrics {
+    border-radius: 16px;
+  }
   .metric-item {
     gap: 2px;
-    padding: 10px 10px;
-  }
-  .metric-item:nth-child(odd) {
-    padding-left: 0;
+    padding: 11px 12px;
   }
   .metric-val {
     font-size: 18px;
@@ -1581,6 +1759,18 @@ blockquote {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-anim,
+  .btn-primary::after,
+  .quiz-step.is-active,
+  .faq-item[open] p,
+  .nav-mobile-panel {
+    animation: none !important;
+  }
+  .js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
   *,
   *::before,

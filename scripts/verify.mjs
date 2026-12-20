@@ -56,7 +56,7 @@ assert(navLinks === 4, `Expected 4 desktop nav items, found ${navLinks}`);
 assert(!html.includes("vlad.korkishko.84@bk.ru"), "Found old email with 84");
 assert(!html.includes("инновационные digital"), "Found banned cliche");
 assert(!/(?<!t\.me\/)ThorBakiN|Тор Бакин|\bThor\b/i.test(html.replace(/https:\/\/t\.me\/ThorBakiN/g, "")), "Found competing nickname outside Telegram URL");
-assert(css.includes("--bg: #080809"), "Missing pure monochrome base color");
+assert(css.includes("--bg: #070708"), "Missing pure monochrome base color");
 assert(!/#[0-9a-f]{3,6}/i.test("") && !/purple|violet|#a855f7|#8b5cf6|#7c3aed|neon/i.test(css), "Found banned purple/neon token in CSS");
 
 // 5. All local img src paths resolve on disk

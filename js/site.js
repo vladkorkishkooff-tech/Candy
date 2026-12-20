@@ -3,7 +3,7 @@
 
   const TELEGRAM_URL = "https://t.me/ThorBakiN";
 
-  // 1. Header scroll state
+  // 1. Header scroll elevation (passive, minimal class toggle)
   const header = document.querySelector("[data-header]");
   const updateHeader = () => {
     if (!header) return;
@@ -12,7 +12,27 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  // 2. Accessible mobile menu behavior
+  // 2. One-shot IntersectionObserver reveal (60 FPS GPU transform/opacity, zero scroll math)
+  const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (revealNodes.length && "IntersectionObserver" in window) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      document.documentElement.classList.add("js-ready");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealNodes.forEach((node) => observer.observe(node));
+    }
+  }
+
+  // 3. Accessible mobile menu behavior
   const mobileNav = document.querySelector("[data-nav-mobile]");
   if (mobileNav) {
     mobileNav.addEventListener("click", (event) => {
@@ -32,7 +52,7 @@
     });
   }
 
-  // 3. Single-open FAQ accordion polish
+  // 4. Single-open FAQ accordion
   const faqItems = Array.from(document.querySelectorAll("[data-faq-item]"));
   faqItems.forEach((item) => {
     item.addEventListener("toggle", () => {
@@ -43,7 +63,7 @@
     });
   });
 
-  // 4. Interactive Mini-Brief Quiz (4 concise steps, zero hidden traps)
+  // 5. Interactive Mini-Brief Quiz
   const form = document.querySelector("[data-quiz-form]");
   if (!form) return;
 
@@ -73,12 +93,8 @@
       `• Срок: ${state.timeline}`,
       `• Ориентир бюджета: ${state.budget}`
     ];
-    if (state.name.trim()) {
-      lines.push(`• Контакт / имя: ${state.name.trim()}`);
-    }
-    if (state.notes.trim()) {
-      lines.push(`• Задача: ${state.notes.trim()}`);
-    }
+    if (state.name.trim()) lines.push(`• Контакт / имя: ${state.name.trim()}`);
+    if (state.notes.trim()) lines.push(`• Задача: ${state.notes.trim()}`);
     return lines.join("\n");
   };
 
@@ -88,21 +104,11 @@
     });
     const total = steps.length;
     const current = state.step + 1;
-    if (progressLabel) {
-      progressLabel.textContent = `0${current} / 0${total}`;
-    }
-    if (progressBar) {
-      progressBar.style.width = `${Math.round((current / total) * 100)}%`;
-    }
-    if (backBtn) {
-      backBtn.disabled = state.step === 0;
-    }
-    if (nextBtn) {
-      nextBtn.hidden = state.step === total - 1;
-    }
-    if (summaryNode) {
-      summaryNode.textContent = buildSummaryText();
-    }
+    if (progressLabel) progressLabel.textContent = `0${current} / 0${total}`;
+    if (progressBar) progressBar.style.width = `${Math.round((current / total) * 100)}%`;
+    if (backBtn) backBtn.disabled = state.step === 0;
+    if (nextBtn) nextBtn.hidden = state.step === total - 1;
+    if (summaryNode) summaryNode.textContent = buildSummaryText();
   };
 
   form.querySelectorAll("[data-quiz-option]").forEach((btn) => {
@@ -120,22 +126,18 @@
           peer.setAttribute("aria-pressed", String(selected));
         });
 
-      if (summaryNode) {
-        summaryNode.textContent = buildSummaryText();
-      }
+      if (summaryNode) summaryNode.textContent = buildSummaryText();
     });
   });
 
   const nameInput = form.querySelector("[data-quiz-name]");
   const notesInput = form.querySelector("[data-quiz-notes]");
-
   if (nameInput) {
     nameInput.addEventListener("input", () => {
       state.name = nameInput.value;
       if (summaryNode) summaryNode.textContent = buildSummaryText();
     });
   }
-
   if (notesInput) {
     notesInput.addEventListener("input", () => {
       state.notes = notesInput.value;
@@ -182,17 +184,8 @@
     }
   };
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
-      void copySummary(false);
-    });
-  }
-
-  if (copyOpenBtn) {
-    copyOpenBtn.addEventListener("click", () => {
-      void copySummary(true);
-    });
-  }
+  if (copyBtn) copyBtn.addEventListener("click", () => void copySummary(false));
+  if (copyOpenBtn) copyOpenBtn.addEventListener("click", () => void copySummary(true));
 
   renderStep();
 })();
