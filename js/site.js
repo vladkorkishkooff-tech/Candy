@@ -175,12 +175,15 @@
       copied = false;
     }
     if (statusNode) {
-      statusNode.textContent = copied
-        ? "Сводка скопирована. Вставьте её в чат Telegram."
-        : "Скопируйте текст сводки вручную и отправьте в Telegram.";
+      statusNode.textContent = openTelegram
+        ? "Открываю Telegram с готовой сводкой."
+        : copied
+          ? "Сводка скопирована. Вставьте её в чат Telegram."
+          : "Скопируйте текст сводки вручную и отправьте в Telegram.";
     }
     if (openTelegram) {
-      window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+      const prefilledUrl = `${TELEGRAM_URL}?text=${encodeURIComponent(text)}`;
+      window.open(prefilledUrl, "_blank", "noopener,noreferrer");
     }
   };
 

@@ -929,11 +929,17 @@ blockquote {
 .format-foot {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin-top: auto;
   padding-top: 18px;
   border-top: 1px solid var(--line);
+}
+
+.format-price-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .format-price {
