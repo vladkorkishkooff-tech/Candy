@@ -32,6 +32,7 @@ for (const rel of [
   "sitemap.xml",
   "vercel.json",
   "case_video_pipeline.webp",
+  "hero_shorts_real.webp",
   "case_repair_calc.webp",
   "case_wb_ozon.webp",
   "case_manicure_bot_premium.webp"
