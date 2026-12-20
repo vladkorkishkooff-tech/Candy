@@ -23,6 +23,7 @@ skill.md
 # production static page. Production hero/cases use optimized .webp assets.
 *.png
 hero_*.webp
+!hero_shorts_real.webp
 hero-system-scene-master-8k.webp
 vlad_portrait.webp
 vlad_portrait_clean.webp
