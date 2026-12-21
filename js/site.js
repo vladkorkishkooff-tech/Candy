@@ -101,7 +101,7 @@
     step: 0,
     type: "Telegram-система и автоматизация",
     timeline: "1–2 недели",
-    budget: "15–35 000 ₽",
+    budget: "25–50 000 ₽",
     name: "",
     notes: ""
   };

@@ -35,8 +35,8 @@ for (const rel of [
   "hero_shorts_real.webp",
   "case_repair_calc.webp",
   "case_wb_ozon.webp",
-  "case_manicure_bot_premium.webp",
-  "case_parser.webp",
+  "case_manicure_real.webp",
+  "case_parser_real.webp",
   "case_premium_visit_card.webp"
 ]) {
   assert(fs.existsSync(path.join(ROOT, rel)), `Missing required asset: ${rel}`);
@@ -60,7 +60,9 @@ assert(html.includes("1,7&nbsp;млн"), "Missing updated 1,7M stat in index.htm
 assert(!/релиз/i.test(html), "Found word 'релиз' in index.html");
 assert(html.includes("проекты на&nbsp;Godot&nbsp;4"), "Missing 'проекты на Godot 4' in Hero");
 assert(html.includes("Подобный запуск — от&nbsp;15&nbsp;000&nbsp;₽"), "Missing updated 15 000 ₽ price");
-assert(html.includes("Тестовый ролик — от&nbsp;5&nbsp;000&nbsp;₽ / конвейер под&nbsp;ключ"), "Missing updated 5 000 ₽ video price");
+assert(html.includes("Тестовый ролик — от&nbsp;5&nbsp;000&nbsp;₽ · конвейер от&nbsp;60&nbsp;000&nbsp;₽"), "Missing updated video pipeline market price");
+assert(!html.includes("case_manicure_bot_premium.webp"), "Found AI placeholder manicure mockup in index.html");
+assert(!html.includes("case_parser.webp"), "Found synthetic parser placeholder in index.html");
 assert(!html.includes("vlad.korkishko.84@bk.ru"), "Found old email with 84");
 assert(!/(?<!t\.me\/)ThorBakiN|Тор Бакин|\bThor\b/i.test(html.replace(/https:\/\/t\.me\/ThorBakiN/g, "")), "Found competing nickname outside Telegram URL");
 assert(css.includes("--bg: #070708"), "Missing pure monochrome base color");
