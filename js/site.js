@@ -12,6 +12,26 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
+  // 1b. Bulletproof anchor offset so fixed header never overlaps section headings
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#" || href === "#top") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 68;
+      const targetY = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+      if (history.replaceState) {
+        history.replaceState(null, "", href);
+      }
+    });
+  });
+
   // 2. One-shot IntersectionObserver reveal (60 FPS GPU transform/opacity, zero scroll math)
   const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
   if (revealNodes.length && "IntersectionObserver" in window) {
@@ -81,7 +101,7 @@
     step: 0,
     type: "Telegram-система и автоматизация",
     timeline: "1–2 недели",
-    budget: "30–60 000 ₽",
+    budget: "15–35 000 ₽",
     name: "",
     notes: ""
   };
